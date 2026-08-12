@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a2e">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#16213e">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="#16213e"
+            app:title="海美迪遥控器"
+            app:titleTextColor="#ffffff" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <!-- 状态卡片 -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardBackgroundColor="#16213e"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="正在初始化..."
+                        android:textColor="#e0e0e0"
+                        android:textSize="16sp"
+                        android:lineSpacingExtra="4dp" />
+
+                    <TextView
+                        android:id="@+id/tvDevices"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="#8899aa"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="2dp"
+                        tools:text="Himedia Box&#10;AA:BB:CC:DD:EE:FF" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRefresh"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:text="刷新设备"
+                            android:textColor="#4fc3f7"
+                            app:strokeColor="#4fc3f7" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDisconnect"
+                            style="@style.Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="断开连接"
+                            android:textColor="#ef5350"
+                            app:strokeColor="#ef5350" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 遥控区域（连接后显示） -->
+            <ScrollView
+                android:id="@+id/scrollRemote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal">
+
+                    <!-- 顶部功能键行 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="12dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPower"
+                            style="@style/Widget.MaterialComponents.Button"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="⏻"
+                            android:textSize="20sp"
+                            android:backgroundTint="#ef5350"
+                            app:cornerRadius="28dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnMenu"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="☰"
+                            android:textSize="20sp"
+                            android:textColor="#ffa726"
+                            app:strokeColor="#ffa726"
+                            app:cornerRadius="28dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnHome"
+                            style="@style/Widget.MaterialComponents.Button"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="⌂"
+                            android:textSize="20sp"
+                            android:backgroundTint="#4fc3f7"
+                            app:cornerRadius="28dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBack"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="←"
+                            android:textSize="20sp"
+                            android:textColor="#ab47bc"
+                            app:strokeColor="#ab47bc"
+                            app:cornerRadius="28dp" />
+
+                    </LinearLayout>
+
+                    <!-- 方向键 + 确认键 十字布局 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="280dp"
+                        android:layout_height="280dp"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardBackgroundColor="#0f3460"
+                        app:cardElevation="6dp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <!-- 上 -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnUp"
+                                android:layout_width="70dp"
+                                android:layout_height="70dp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="20dp"
+                                android:text="▲"
+                                android:textSize="24sp"
+                                android:backgroundTint="#4fc3f7"
+                                app:cornerRadius="35dp" />
+
+                            <!-- 左 -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnLeft"
+                                android:layout_width="70dp"
+                                android:layout_height="70dp"
+                                android:layout_centerVertical="true"
+                                android:layout_marginStart="20dp"
+                                android:text="◀"
+                                android:textSize="24sp"
+                                android:backgroundTint="#4fc3f7"
+                                app:cornerRadius="35dp" />
+
+                            <!-- 确认键 (居中) -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnOk"
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:layout_centerInParent="true"
+                                android:text="OK"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:backgroundTint="#66bb6a"
+                                app:cornerRadius="40dp" />
+
+                            <!-- 右 -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnRight"
+                                android:layout_width="70dp"
+                                android:layout_height="70dp"
+                                android:layout_centerVertical="true"
+                                android:layout_alignParentEnd="true"
+                                android:layout_marginEnd="20dp"
+                                android:text="▶"
+                                android:textSize="24sp"
+                                android:backgroundTint="#4fc3f7"
+                                app:cornerRadius="35dp" />
+
+                            <!-- 下 -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDown"
+                                android:layout_width="70dp"
+                                android:layout_height="70dp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginBottom="20dp"
+                                android:text="▼"
+                                android:textSize="24sp"
+                                android:backgroundTint="#4fc3f7"
+                                app:cornerRadius="35dp" />
+
+                        </RelativeLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- 媒体控制行 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="12dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPrev"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="⏮"
+                            android:textSize="18sp"
+                            android:textColor="#b0bec5"
+                            app:strokeColor="#546e7a"
+                            app:cornerRadius="28dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPlayPause"
+                            style="@style/Widget.MaterialComponents.Button"
+                            android:layout_width="64dp"
+                            android:layout_height="64dp"
+                            android:layout_margin="4dp"
+                            android:text="⏯"
+                            android:textSize="22sp"
+                            android:backgroundTint="#ffa726"
+                            app:cornerRadius="32dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStop"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="⏹"
+                            android:textSize="18sp"
+                            android:textColor="#ef5350"
+                            app:strokeColor="#ef5350"
+                            app:cornerRadius="28dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnNext"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="⏭"
+                            android:textSize="18sp"
+                            android:textColor="#b0bec5"
+                            app:strokeColor="#546e7a"
+                            app:cornerRadius="28dp" />
+
+                    </LinearLayout>
+
+                    <!-- 音量控制行 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="12dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVolDown"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="64dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="🔉"
+                            android:textSize="20sp"
+                            app:strokeColor="#78909c"
+                            app:cornerRadius="28dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnMute"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="64dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="🔇"
+                            android:textSize="20sp"
+                            app:strokeColor="#78909c"
+                            app:cornerRadius="28dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVolUp"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="64dp"
+                            android:layout_height="56dp"
+                            android:layout_margin="4dp"
+                            android:text="🔊"
+                            android:textSize="20sp"
+                            app:strokeColor="#78909c"
+                            app:cornerRadius="28dp" />
+
+                    </LinearLayout>
+
+                    <!-- 红蓝自定义键 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:layout_marginBottom="16dp">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRed"
+                            style="@style/Widget.MaterialComponents.Button"
+                            android:layout_width="100dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:text="红键"
+                            android:textColor="#ffffff"
+                            android:backgroundTint="#e53935"
+                            app:cornerRadius="24dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBlue"
+                            style="@style/Widget.MaterialComponents.Button"
+                            android:layout_width="100dp"
+                            android:layout_height="48dp"
+                            android:layout_margin="4dp"
+                            android:text="蓝键"
+                            android:textColor="#ffffff"
+                            android:backgroundTint="#1e88e5"
+                            app:cornerRadius="24dp" />
+
+                    </LinearLayout>
+
+                    <!-- 触控板区域 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginBottom="16dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardBackgroundColor="#0d47a1"
+                        app:cardElevation="4dp">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <View
+                                android:id="@+id/touchpad"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="#0d47a1" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="触控板\n滑动控制鼠标 · 点击=确认"
+                                android:textColor="#64b5f6"
+                                android:textSize="14sp"
+                                android:gravity="center"
+                                android:lineSpacingExtra="4dp" />
+
+                        </FrameLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- 底部提示 -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="提示：先在盒子端进入 设置→蓝牙遥控→添加设备\n然后确保手机蓝牙已开启并配对"
+                        android:textColor="#546e7a"
+                        android:textSize="12sp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2dp"
+                        android:layout_marginBottom="16dp" />
+
+                </LinearLayout>
+            </ScrollView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
